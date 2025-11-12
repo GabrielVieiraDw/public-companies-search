@@ -1,0 +1,24 @@
+<div class="row justify-content-center" data-controller="search" data-search-url-value="<%= companies_path %>" data-search-delay-value="250">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h3 mb-4">Find a Company</h1>
+        <%= form_with url: companies_path, method: :get, local: true, data: { action: "submit->search#submit" } do |form| %>
+          <div class="mb-3">
+            <%= form.label :query, "Search by name, city, or CoC number", class: "form-label" %>
+            <%= form.search_field :query, value: @query, class: "form-control form-control-lg", placeholder: "Start typing…", autocomplete: "off", data: { search_target: "input", action: "input->search#update search->search#update" } %>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <p class="text-muted mb-0 small">Results update automatically as you type.</p>
+            <%= form.submit "Search", class: "btn btn-primary" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div id="companies-results" class="d-block mt-4">
+      <%= render "results", companies: @companies, query: @query %>
+    </div>
+  </div>
+</div>
+

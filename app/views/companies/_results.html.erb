@@ -1,0 +1,25 @@
+<% if query.blank? %>
+  <div class="alert alert-secondary mb-0">
+    Start typing to search for companies by name, city, or CoC number.
+  </div>
+<% elsif companies.none? %>
+  <div class="alert alert-warning mb-0">
+    No companies matched "<strong><%= query %></strong>".
+  </div>
+<% else %>
+  <div class="list-group shadow-sm">
+    <% companies.each do |company| %>
+      <div class="list-group-item list-group-item-action py-3">
+        <div class="d-flex w-100 justify-content-between">
+          <h2 class="h5 mb-1"><%= company.name %></h2>
+          <span class="badge bg-primary">CoC: <%= company.coc_number %></span>
+        </div>
+        <p class="mb-0 text-muted"><%= company.city %></p>
+      </div>
+    <% end %>
+  </div>
+  <p class="text-muted mt-3 mb-0 small">
+    Displaying <%= companies.size %> result<%= "s" unless companies.size == 1 %>.
+  </p>
+<% end %>
+

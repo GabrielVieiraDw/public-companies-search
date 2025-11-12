@@ -1,0 +1,4 @@
+<%= turbo_stream.update "companies-results" do %>
+  <%= render "results", companies: @companies, query: @query %>
+<% end %>
+
