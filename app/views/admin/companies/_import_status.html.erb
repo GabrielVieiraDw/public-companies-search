@@ -1,0 +1,59 @@
+<% case status %>
+<% when :idle %>
+  <div class="alert alert-secondary mb-0">
+    No imports have been requested yet. Upload a CSV file to begin.
+  </div>
+<% when :running %>
+  <div class="alert alert-info d-flex align-items-center mb-0">
+    <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+    <div>
+      Importing <strong><%= filename %></strong>. This will complete in the background and results will appear automatically.
+    </div>
+  </div>
+<% when :finished %>
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="h5 mb-3">Import summary for <strong><%= filename %></strong></h2>
+      <dl class="row mb-0">
+        <dt class="col-sm-4">Imported</dt>
+        <dd class="col-sm-8"><%= result.imported %></dd>
+        <dt class="col-sm-4">Skipped</dt>
+        <dd class="col-sm-8"><%= result.skipped %></dd>
+        <dt class="col-sm-4">Errors</dt>
+        <dd class="col-sm-8"><%= result.errors.count %></dd>
+      </dl>
+
+      <% if result.errors.any? %>
+        <hr>
+        <div class="table-responsive">
+          <table class="table table-sm table-striped mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Line</th>
+                <th scope="col">Message</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% result.errors.first(25).each do |error| %>
+                <tr>
+                  <td><%= error[:line] || "-" %></td>
+                  <td><%= error[:message] %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+          <% if result.errors.size > 25 %>
+            <p class="text-muted small mt-2 mb-0">
+              Showing first 25 errors of <%= result.errors.size %>.
+            </p>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% when :failed %>
+  <div class="alert alert-danger mb-0">
+    Import of <strong><%= filename %></strong> failed: <%= error %>. Please review the CSV and try again.
+  </div>
+<% end %>
+
