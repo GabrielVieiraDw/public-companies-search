@@ -10,5 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 0) do
+ActiveRecord::Schema[7.0].define(version: 2024_11_11_120000) do
+  create_table "companies", force: :cascade do |t|
+    t.string "coc_number", null: false
+    t.string "name", null: false
+    t.string "city", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["city"], name: "index_companies_on_city"
+    t.index ["coc_number"], name: "index_companies_on_coc_number", unique: true
+    t.index ["name"], name: "index_companies_on_name"
+  end
+
 end
